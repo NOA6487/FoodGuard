@@ -1,0 +1,17 @@
+[
+  {
+    "sample_id": "EXT-101",
+    "product_name": "עוגיות חמאת בוטנים",
+    "ingredients": "קמח חיטה, חמאת בוטנים, סוכר, שמן קנולה"
+  },
+  {
+    "sample_id": "EXT-102",
+    "product_name": "Granola Crunch",
+    "ingredients": "Rolled oats, honey, sesame seed, almonds"
+  },
+  {
+    "sample_id": "EXT-103",
+    "product_name": "מים בטעם אפרסק",
+    "ingredients": "מים, חומרי טעם וריח, חומצת לימון"
+  }
+]

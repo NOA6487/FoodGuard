@@ -1,0 +1,82 @@
+[
+  {
+    "sample_id": "S01",
+    "product_name": "חטיף חלבון שוקולד",
+    "language": "HE",
+    "has_allergens": true,
+    "detected_allergens": [
+      "MILK"
+    ],
+    "matched_terms": {
+      "MILK": [
+        "מי גבינה",
+        "קזאינט"
+      ]
+    },
+    "scanned_at": "2026-12-11T08:26:00.847872+00:00"
+  },
+  {
+    "sample_id": "S02",
+    "product_name": "Protein Cookie Bar",
+    "language": "EN",
+    "has_allergens": true,
+    "detected_allergens": [
+      "MILK"
+    ],
+    "matched_terms": {
+      "MILK": [
+        "whey"
+      ]
+    },
+    "scanned_at": "2026-12-11T08:26:00.848563+00:00"
+  },
+  {
+    "sample_id": "S03",
+    "product_name": "חלווה קלאסית",
+    "language": "HE",
+    "has_allergens": true,
+    "detected_allergens": [
+      "SESAME"
+    ],
+    "matched_terms": {
+      "SESAME": [
+        "שומשום",
+        "טחינה"
+      ]
+    },
+    "scanned_at": "2026-12-11T08:26:00.849145+00:00"
+  },
+  {
+    "sample_id": "S04",
+    "product_name": "חטיף אגוזים ובוטנים",
+    "language": "HE",
+    "has_allergens": true,
+    "detected_allergens": [
+      "PEANUT"
+    ],
+    "matched_terms": {
+      "PEANUT": [
+        "בוטנים"
+      ]
+    },
+    "scanned_at": "2026-12-11T08:26:00.849815+00:00"
+  },
+  {
+    "sample_id": "S05",
+    "product_name": "קרקר שיפון נקי",
+    "language": "HE",
+    "has_allergens": false,
+    "detected_allergens": [],
+    "matched_terms": {},
+    "scanned_at": "2026-12-11T08:26:00.850350+00:00"
+  },
+  {
+    "sample_id": "S06",
+    "product_name": "Plain Rice Crackers",
+    "language": "EN",
+    "has_allergens": false,
+    "detected_allergens": [],
+    "matched_terms": {},
+    "scanned_at": "2026-12-11T08:26:00.851030+00:00"
+  }
+]

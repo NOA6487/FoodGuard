@@ -1,0 +1,38 @@
+[
+  {
+    "sample_id": "S01",
+    "product_name": "חטיף חלבון שוקולד",
+    "language": "HE",
+    "raw_text": "רכיבים: אבקת קקאו, סירופ תירס, חלבון מי גבינה, קזאינט, שמן צמחי."
+  },
+  {
+    "sample_id": "S02",
+    "product_name": "Protein Cookie Bar",
+    "language": "EN",
+    "raw_text": "Ingredients: Oat flour, brown sugar, whey protein isolate, vegetable oil."
+  },
+  {
+    "sample_id": "S03",
+    "product_name": "חלווה קלאסית",
+    "language": "HE",
+    "raw_text": "רכיבים: טחינה גולמית (50% שומשום), סוכר, גלוקוז, תמצית וניל."
+  },
+  {
+    "sample_id": "S04",
+    "product_name": "חטיף אגוזים ובוטנים",
+    "language": "HE",
+    "raw_text": "רכיבים: בוטנים קלויים, שקדים, שמן חמניות, מלח."
+  },
+  {
+    "sample_id": "S05",
+    "product_name": "קרקר שיפון נקי",
+    "language": "HE",
+    "raw_text": "רכיבים: קמח שיפון מלא, מים, שמן זית, שמרים, מלח ים."
+  },
+  {
+    "sample_id": "S06",
+    "product_name": "Plain Rice Crackers",
+    "language": "EN",
+    "raw_text": "Ingredients: Brown rice, sea salt, sunflower oil."
+  }
+]

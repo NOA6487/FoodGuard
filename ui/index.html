@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodGuard — מערכת זיהוי אלרגנים ברכיבי מזון</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-subtle: #f9fafc;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --primary-soft: #eff6ff;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #991b1b;
+      --safe-bg: #f0fdf4;
+      --safe-border: #bbf7d0;
+      --safe-text: #166534;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.05);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 28px 18px 44px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0 0 4px;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .system-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .auth-card {
+      margin-bottom: 18px;
+      padding: 14px 20px;
+    }
+
+    .auth-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .auth-input {
+      width: auto;
+      min-width: 210px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+
+    .auth-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-btn {
+      text-align: right;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      cursor: pointer;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .stat-btn:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .breakdown-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.38fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .image-preview {
+      display: none;
+      max-height: 120px;
+      max-width: 100%;
+      border-radius: var(--radius-md);
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 11px 16px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .samples-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .sample-btn {
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--surface-subtle);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .sample-btn:hover {
+      border-color: #93c5fd;
+      background: var(--primary-soft);
+    }
+
+    .sample-btn.safe-sample {
+      color: var(--safe-text);
+      background: var(--safe-bg);
+      border-color: var(--safe-border);
+    }
+
+    .live-result {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .live-result-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr 205px;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 580px) {
+      .filters {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .scans-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scan-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      background: var(--surface-subtle);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .scan-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .scan-body {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .scan-thumb {
+      width: 78px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .scan-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .scan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .scan-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-warn {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .badge-safe {
+      background: var(--safe-bg);
+      color: var(--safe-text);
+      border: 1px solid var(--safe-border);
+    }
+
+    .scan-ingredients {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      margin: 4px 0;
+    }
+
+    .scan-matched {
+      font-size: 0.82rem;
+      margin-top: 6px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .empty-msg {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1 class="brand-title">FoodGuard</h1>
+        <p class="brand-subtitle">מערכת לבדיקת רכיבי מזון וזיהוי אלרגנים בעברית ובאנגלית</p>
+      </div>
+      <div class="system-tag">HE / EN · SQLite · FastAPI</div>
+    </header>
+
+    <section class="card auth-card" aria-label="חשבון משתמש">
+      <div id="auth-guest-view" class="auth-controls">
+        <input id="auth-email" class="auth-input" type="email" placeholder="אימייל (name@example.com)" />
+        <input id="auth-password" class="auth-input" type="password" placeholder="סיסמה" />
+        <button type="button" id="btn-login" class="chip-btn active">התחברות</button>
+        <button type="button" id="btn-register" class="chip-btn">הרשמה</button>
+        <span id="auth-status" class="empty-msg" style="margin:0;"></span>
+      </div>
+      <div id="auth-user-view" class="auth-controls" style="display:none; width:100%; justify-content:space-between;">
+        <div class="auth-controls">
+          <span>משתמש מחובר: <strong id="current-user-email"></strong></span>
+          <label class="auth-checkbox-label">
+            <input id="only-my-scans" type="checkbox" style="width:auto;" />
+            הצג רק את הסריקות שלי
+          </label>
+        </div>
+        <button type="button" id="btn-logout" class="chip-btn">התנתקות</button>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="סיכום סריקות">
+      <button type="button" class="stat-btn active" data-quick="ALL" id="btn-stat-all">
+        <div class="stat-label">כל הסריקות</div>
+        <div class="stat-value" id="stat-total">0</div>
+      </button>
+      <button type="button" class="stat-btn" data-quick="ALLERGENS" id="btn-stat-allergens">
+        <div class="stat-label">מכילים אלרגנים</div>
+        <div class="stat-value" id="stat-allergens">0</div>
+      </button>
+      <button type="button" class="stat-btn" data-quick="SAFE" id="btn-stat-safe">
+        <div class="stat-label">ללא אלרגנים</div>
+        <div class="stat-value" id="stat-safe">0</div>
+      </button>
+    </section>
+
+    <section class="breakdown-row" aria-label="פילוח לפי אלרגן">
+      <button type="button" class="chip-btn" data-allergen="MILK" id="chip-MILK">חלב (MILK): 0</button>
+      <button type="button" class="chip-btn" data-allergen="PEANUT" id="chip-PEANUT">בוטנים (PEANUT): 0</button>
+      <button type="button" class="chip-btn" data-allergen="SESAME" id="chip-SESAME">שומשום (SESAME): 0</button>
+      <button type="button" class="chip-btn" data-allergen="GLUTEN" id="chip-GLUTEN">גלוטן (GLUTEN): 0</button>
+    </section>
+
+    <div class="main-grid">
+      <section class="card">
+        <h2 class="card-title">סריקה חדשה</h2>
+        <form id="scan-form">
+          <div class="field">
+            <label for="product-name">שם מוצר</label>
+            <input id="product-name" type="text" placeholder="למשל: חטיף אנרגיה / Oat Cookies" />
+          </div>
+          <div class="field">
+            <label for="ingredients-input">רשימת רכיבים</label>
+            <textarea id="ingredients-input" required placeholder="הזיני רכיבים מופרדים בפסיקים..."></textarea>
+          </div>
+          <div class="field">
+            <label for="image-file-input">תמונת חטיף (אופציונלי)</label>
+            <input id="image-file-input" type="file" accept="image/*" />
+            <img id="image-preview" class="image-preview" alt="תצוגה מקדימה של החטיף" />
+          </div>
+          <button type="submit" class="submit-btn">סרוק ושמור</button>
+          <div class="samples-row">
+            <button type="button" class="sample-btn" data-name="עוגיות טחינה ושוקולד" data-ing="קמח חיטה, טחינה גולמית, חמאה, סוכר">דוגמה: עברית</button>
+            <button type="button" class="sample-btn" data-name="Peanut Whey Bar" data-ing="Oats, roasted peanuts, whey protein, honey">דוגמה: אנגלית</button>
+            <button type="button" class="sample-btn safe-sample" data-name="פריכיות אורז" data-ing="אורז מלא, מלח ים, שמן זית">דוגמה: בטוח</button>
+          </div>
+        </form>
+        <div id="live-result" class="live-result">
+          <div class="live-result-title">תוצאת סריקה אחרונה</div>
+          <div id="live-result-content"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">היסטוריית סריקות</h2>
+        <div class="filters">
+          <input id="search-input" type="search" placeholder="חיפוש לפי שם מוצר או רכיב..." />
+          <select id="allergen-filter">
+            <option value="ALL">כל הסריקות</option>
+            <option value="MILK">חלב (MILK)</option>
+            <option value="PEANUT">בוטנים (PEANUT)</option>
+            <option value="SESAME">שומשום (SESAME)</option>
+            <option value="GLUTEN">גלוטן (GLUTEN)</option>
+            <option value="SAFE">ללא אלרגנים (SAFE)</option>
+          </select>
+        </div>
+        <div id="scans-list" class="scans-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const AUTH_STORAGE_KEY = "foodguard_user";
+
+    const authEmailInput = document.getElementById("auth-email");
+    const authPasswordInput = document.getElementById("auth-password");
+    const btnLogin = document.getElementById("btn-login");
+    const btnRegister = document.getElementById("btn-register");
+    const btnLogout = document.getElementById("btn-logout");
+    const authStatus = document.getElementById("auth-status");
+    const authGuestView = document.getElementById("auth-guest-view");
+    const authUserView = document.getElementById("auth-user-view");
+    const currentUserEmail = document.getElementById("current-user-email");
+    const onlyMyScansCheckbox = document.getElementById("only-my-scans");
+
+    const scanForm = document.getElementById("scan-form");
+    const productNameInput = document.getElementById("product-name");
+    const ingredientsInput = document.getElementById("ingredients-input");
+    const imageFileInput = document.getElementById("image-file-input");
+    const imagePreview = document.getElementById("image-preview");
+    const searchInput = document.getElementById("search-input");
+    const allergenFilter = document.getElementById("allergen-filter");
+    const scansList = document.getElementById("scans-list");
+    const liveResult = document.getElementById("live-result");
+    const liveResultContent = document.getElementById("live-result-content");
+    const statButtons = Array.from(document.querySelectorAll(".stat-btn"));
+    const chipButtons = Array.from(document.querySelectorAll(".chip-btn[data-allergen]"));
+
+    let quickMode = "ALL";
+    let selectedImageUrl = null;
+    let currentUser = null;
+
+    const ALLERGEN_LABELS = {
+      MILK: "חלב (MILK)",
+      PEANUT: "בוטנים (PEANUT)",
+      SESAME: "שומשום (SESAME)",
+      GLUTEN: "גלוטן (GLUTEN)",
+    };
+
+    function loadSavedUser() {
+      try {
+        const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+        currentUser = raw ? JSON.parse(raw) : null;
+      } catch {
+        currentUser = null;
+      }
+      renderAuthState();
+    }
+
+    function saveUser(user) {
+      currentUser = user;
+      if (user) {
+        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
+      } else {
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+      }
+      renderAuthState();
+    }
+
+    function renderAuthState() {
+      if (currentUser && currentUser.email) {
+        authGuestView.style.display = "none";
+        authUserView.style.display = "flex";
+        currentUserEmail.textContent = currentUser.email;
+        authStatus.textContent = "";
+      } else {
+        authGuestView.style.display = "flex";
+        authUserView.style.display = "none";
+        onlyMyScansCheckbox.checked = false;
+      }
+    }
+
+    async function handleAuth(endpoint) {
+      const email = authEmailInput.value.trim();
+      const password = authPasswordInput.value;
+      authStatus.textContent = "";
+
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        authStatus.textContent = data.detail || "שגיאה בפעולת החשבון";
+        return;
+      }
+      saveUser(data.user);
+      authEmailInput.value = "";
+      authPasswordInput.value = "";
+      await loadScans();
+    }
+
+    function formatMatchedTerms(matched) {
+      if (!matched || typeof matched !== "object") return "";
+      const parts = [];
+      for (const [key, val] of Object.entries(matched)) {
+        if (Array.isArray(val) && val.length > 0) {
+          parts.push(`${key}: ${val.join(", ")}`);
+        }
+      }
+      return parts.join(" | ");
+    }
+
+    function renderScanCard(item) {
+      const allergens = Array.isArray(item.detected_allergens) ? item.detected_allergens : [];
+      const hasAllergens = Boolean(item.has_allergens) || allergens.length > 0;
+      const badgeClass = hasAllergens ? "badge-warn" : "badge-safe";
+      const badgeText = hasAllergens ? `אלרגנים: ${allergens.join(", ")}` : "ללא אלרגנים";
+      const matchedText = formatMatchedTerms(item.matched_terms);
+      const imageMarkup = item.image_url
+        ? `<img src="${item.image_url}" alt="${item.product_name || "תמונת מוצר"}" class="scan-thumb" />`
+        : "";
+
+      return `
+        <article class="scan-card">
+          <div class="scan-body">
+            ${imageMarkup}
+            <div class="scan-content">
+              <div class="scan-header">
+                <strong class="scan-name">${item.product_name || "מוצר ללא שם"}</strong>
+                <span class="badge ${badgeClass}">${badgeText}</span>
+              </div>
+              <div class="scan-ingredients">${item.ingredients || "אין רכיבים רשומים"}</div>
+              ${matchedText ? `<div class="scan-matched">מונחים שזוהו: ${matchedText}</div>` : ""}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function setActiveStatButton(mode) {
+      quickMode = mode;
+      statButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.quick === mode);
+      });
+    }
+
+    function syncChipsWithFilter(selected) {
+      chipButtons.forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.allergen === selected);
+      });
+    }
+
+    async function loadStats() {
+      const res = await fetch("/api/stats");
+      if (!res.ok) return;
+      const stats = await res.json();
+      document.getElementById("stat-total").textContent = stats.total_scans ?? 0;
+      document.getElementById("stat-allergens").textContent = stats.allergen_scans ?? 0;
+      document.getElementById("stat-safe").textContent = stats.safe_scans ?? 0;
+
+      const byAllergen = stats.by_allergen || {};
+      for (const [code, label] of Object.entries(ALLERGEN_LABELS)) {
+        const el = document.getElementById(`chip-${code}`);
+        if (el) {
+          el.textContent = `${label}: ${byAllergen[code] ?? 0}`;
+        }
+      }
+    }
+
+    async function loadScans() {
+      const params = new URLSearchParams({ limit: "40" });
+      const q = searchInput.value.trim();
+      const selectedAllergen = allergenFilter.value;
+
+      if (q) params.set("q", q);
+      if (selectedAllergen && selectedAllergen !== "ALL") {
+        params.set("allergen", selectedAllergen);
+      }
+      if (currentUser && currentUser.id && onlyMyScansCheckbox.checked) {
+        params.set("user_id", String(currentUser.id));
+      }
+
+      const res = await fetch(`/api/scans?${params.toString()}`);
+      const data = await res.json();
+      let scans = Array.isArray(data.scans) ? data.scans : [];
+
+      if (quickMode === "ALLERGENS") {
+        scans = scans.filter((s) => Boolean(s.has_allergens) || (s.detected_allergens || []).length > 0);
+      } else if (quickMode === "SAFE") {
+        scans = scans.filter((s) => !(Boolean(s.has_allergens) || (s.detected_allergens || []).length > 0));
+      }
+
+      if (!scans.length) {
+        scansList.innerHTML = `<p class="empty-msg">לא נמצאו סריקות תואמות לסינון הנוכחי.</p>`;
+        return;
+      }
+
+      scansList.innerHTML = scans.map(renderScanCard).join("");
+    }
+
+    async function refreshDashboard() {
+      await Promise.all([loadStats(), loadScans()]);
+    }
+
+    btnLogin.addEventListener("click", () => handleAuth("/api/auth/login"));
+    btnRegister.addEventListener("click", () => handleAuth("/api/auth/register"));
+    btnLogout.addEventListener("click", async () => {
+      saveUser(null);
+      await loadScans();
+    });
+    onlyMyScansCheckbox.addEventListener("change", loadScans);
+
+    imageFileInput.addEventListener("change", () => {
+      const file = imageFileInput.files && imageFileInput.files[0];
+      if (!file) {
+        selectedImageUrl = null;
+        imagePreview.style.display = "none";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        selectedImageUrl = typeof reader.result === "string" ? reader.result : null;
+        if (selectedImageUrl) {
+          imagePreview.src = selectedImageUrl;
+          imagePreview.style.display = "block";
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    scanForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const ingredients = ingredientsInput.value.trim();
+      if (!ingredients) return;
+
+      const res = await fetch("/api/scan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          product_name: productNameInput.value.trim() || "מוצר ללא שם",
+          ingredients,
+          image_url: selectedImageUrl,
+          user_id: currentUser && currentUser.id ? currentUser.id : null,
+          save_to_db: true,
+        }),
+      });
+      const data = await res.json();
+      liveResult.style.display = "block";
+      liveResultContent.innerHTML = renderScanCard(data);
+
+      ingredientsInput.value = "";
+      imageFileInput.value = "";
+      selectedImageUrl = null;
+      imagePreview.style.display = "none";
+
+      await refreshDashboard();
+    });
+
+    statButtons.forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const mode = btn.dataset.quick || "ALL";
+        if (mode === "SAFE") {
+          allergenFilter.value = "SAFE";
+        } else if (mode === "ALL") {
+          allergenFilter.value = "ALL";
+        } else if (mode === "ALLERGENS" && allergenFilter.value === "SAFE") {
+          allergenFilter.value = "ALL";
+        }
+        syncChipsWithFilter(allergenFilter.value);
+        setActiveStatButton(mode);
+        await loadScans();
+      });
+    });
+
+    chipButtons.forEach((chip) => {
+      chip.addEventListener("click", async () => {
+        const code = chip.dataset.allergen || "ALL";
+        if (allergenFilter.value === code) {
+          allergenFilter.value = "ALL";
+          setActiveStatButton("ALL");
+        } else {
+          allergenFilter.value = code;
+          setActiveStatButton("ALLERGENS");
+        }
+        syncChipsWithFilter(allergenFilter.value);
+        await loadScans();
+      });
+    });
+
+    document.querySelectorAll(".sample-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        productNameInput.value = btn.dataset.name || "";
+        ingredientsInput.value = btn.dataset.ing || "";
+      });
+    });
+
+    searchInput.addEventListener("input", loadScans);
+    allergenFilter.addEventListener("change", async () => {
+      const val = allergenFilter.value;
+      if (val === "SAFE") {
+        setActiveStatButton("SAFE");
+      } else if (val === "ALL") {
+        setActiveStatButton("ALL");
+      } else {
+        setActiveStatButton("ALLERGENS");
+      }
+      syncChipsWithFilter(val);
+      await loadScans();
+    });
+
+    loadSavedUser();
+    refreshDashboard();
+  </script>
+</body>
+</html>
